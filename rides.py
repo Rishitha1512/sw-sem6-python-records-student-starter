@@ -1,7 +1,7 @@
 """Turn raw ride rows into clean Python records."""
 import csv
 import sys
-
+from datetime import datetime
 
 def load_rows(path):
     """Read a CSV file. Every value arrives as text."""
@@ -10,11 +10,10 @@ def load_rows(path):
 
 
 def normalize_ride(row):
-    # TODO: fix this function. See the assignment for what each field must become.
     return {
-        "ride_id": int(row["ride_id"]),
-        "ride_date": row["started_at"],
-        "duration_sec": row["duration_sec"],
+        "ride_id": row["ride_id"],
+        "ride_date": datetime.fromisoformat(row["started_at"]).date().isoformat(),
+        "duration_sec": int(row["duration_sec"]),
     }
 
 
